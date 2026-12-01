@@ -1,6 +1,10 @@
 name: Build iOS 15 IPA
 
 on:
+  push:
+    branches:
+      - ios15-latest
+      - ios15
   workflow_dispatch:
     inputs:
       deployment_target:
@@ -339,7 +343,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.artifact_name }}
+          name: ${{ inputs.artifact_name || 'OpenMinis-iOS15-unsigned-ipa' }}
           path: OpenMinis-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
@@ -385,7 +389,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.artifact_name }}-build-report
+          name: ${{ inputs.artifact_name || 'OpenMinis-iOS15-unsigned-ipa' }}-build-report
           path: |
             build-report.md
             errors.txt
