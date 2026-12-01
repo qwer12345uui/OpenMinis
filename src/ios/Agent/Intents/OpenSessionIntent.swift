@@ -1,7 +1,9 @@
+#if !MINIS_IOS15
 import AppIntents
 import Foundation
 
 /// Opens a specific chat session in the Minis app.
+@available(iOS 16.0, *)
 struct OpenSessionIntent: AppIntent {
     static var title: LocalizedStringResource = "Open Session"
     static var description = IntentDescription("Opens a Minis chat session in the app.")
@@ -21,6 +23,8 @@ struct OpenSessionIntent: AppIntent {
     }
 }
 
+@available(iOS 16.0, *)
 extension Notification.Name {
     static let openSessionFromIntent = Notification.Name("openSessionFromIntent")
 }
+#endif // !MINIS_IOS15

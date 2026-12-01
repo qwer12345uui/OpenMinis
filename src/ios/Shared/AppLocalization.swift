@@ -130,10 +130,15 @@ enum LocalizedStringCache {
 /// [T-composer-typing-lag] Labeled on purpose. Unlabeled, a string literal can
 /// convert to `LocalizedStringResource` too, and overload resolution picked
 /// THIS overload for every `AppLocalized("…")` written without `comment:` —
-/// most call sites. That bypassed the StaticString cache (the iOS 16 trace
-/// still showed AppLocalized at 18% of the main thread while merely typing)
-/// and the in-app language bundle alike. With the label, literals can only
-/// reach the StaticString (plain) or LocalizationValue (interpolated) forms.
+/// most call sites. That bypassed the StaticString cache and the in-app
+/// language bundle alike.
+///
+/// `LocalizedStringResource` is iOS 16+, so this overload is unavailable below
+/// that. The annotation is load-bearing on the iOS 15 deployment target:
+/// without it the compiler still considers this overload when resolving every
+/// plain `AppLocalized("literal")` call, and reports each as an availability
+/// violation.
+@available(iOS 16.0, *)
 func AppLocalized(resource: LocalizedStringResource) -> String {
     // A LocalizedStringResource carries its own bundle reference, so it cannot
     // be re-pointed the way a literal key can. Resolve it as-is rather than

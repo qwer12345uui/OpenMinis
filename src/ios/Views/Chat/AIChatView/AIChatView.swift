@@ -778,7 +778,7 @@ struct AIChatView: View {
         // view, so this body re-renders only when its height changes.
         .safeAreaInset(edge: .top, spacing: 0) {
             topBanners
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                .backportOnGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                     if abs(height - topBannersHeight) > 0.5 { topBannersHeight = height }
                 }
         }
@@ -1690,7 +1690,7 @@ struct AIChatView: View {
                 inputBarHealthProbe?.cancel()
                 let probeBaseline = inputBarGeometryTick
                 inputBarHealthProbe = Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(900))
+                    try? await Task.sleep(nanoseconds: 900 * 1_000_000)
                     guard !Task.isCancelled else { return }
                     let ticked = inputBarGeometryTick != probeBaseline
                     let age = inputBarLastGeometryAt.map { CFAbsoluteTimeGetCurrent() - $0 } ?? -1

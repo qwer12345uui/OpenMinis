@@ -68,7 +68,7 @@ private struct OffloadPermissionDialogContent: View {
                                         .foregroundStyle(.secondary)
                                         .frame(width: 80, alignment: .trailing)
                                     Text(arg.value)
-                                        .font(.footnote.monospaced())
+                                        .font(.system(.footnote, design: .monospaced))
                                         .lineLimit(2)
                                     Spacer()
                                 }

@@ -88,19 +88,19 @@ extension ContentView {
             // Dropping on a date-bucket header moves the sessions OUT of any
             // folder — the drag gesture works both directions, otherwise
             // moving out would still require a trip through the menu.
-            .dropDestination(for: String.self) { sessionIds, _ in
-                Task { @MainActor in
-                    await ChatStore.shared.setFolder(nil, forSessions: sessionIds)
-                    refreshSessionList()
-                }
-                return true
-            } isTargeted: { over in
+            .backportDropStrings(isTargeted: { over in
                 if over {
                     dropTargetFolderId = ""
                 } else if dropTargetFolderId == "" {
                     dropTargetFolderId = nil
                 }
-            }
+            }, perform: { sessionIds in
+                Task { @MainActor in
+                    await ChatStore.shared.setFolder(nil, forSessions: sessionIds)
+                    refreshSessionList()
+                }
+                return true
+            })
         }
     }
 
@@ -323,20 +323,20 @@ extension ContentView {
         // ScrollViewReader anchor for the mini-bar's "back to header" jump.
         .id("folderHeader-\(group.folderId ?? "")")
         .listRowInsets(EdgeInsets())
-        .dropDestination(for: String.self) { sessionIds, _ in
+        .backportDropStrings(isTargeted: { over in
+            if over {
+                dropTargetFolderId = group.folderId
+            } else if dropTargetFolderId == group.folderId {
+                dropTargetFolderId = nil
+            }
+        }, perform: { sessionIds in
             guard let fid = group.folderId else { return false }
             Task { @MainActor in
                 await ChatStore.shared.setFolder(fid, forSessions: sessionIds)
                 refreshSessionList()
             }
             return true
-        } isTargeted: { over in
-            if over {
-                dropTargetFolderId = group.folderId
-            } else if dropTargetFolderId == group.folderId {
-                dropTargetFolderId = nil
-            }
-        }
+        })
         .contextMenu {
             if let fid = group.folderId, let folder = folders.first(where: { $0.id == fid }) {
                 Button {

@@ -50,7 +50,7 @@ struct WebAppAddToHomeSheet: View {
                                 Text("Associated with session")
                                 Spacer()
                                 Text(sid.prefix(8))
-                                    .font(.caption.monospaced())
+                                    .font(.system(.caption, design: .monospaced))
                                     .foregroundStyle(.secondary)
                             }
                         }

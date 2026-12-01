@@ -972,13 +972,13 @@ final class BackgroundKeepAliveManager: NSObject, ObservableObject, CLLocationMa
     }
 
     private func refreshActiveTaskBadge(sessions: Set<String>, enabled: Bool) {
-        let total = AppBadge.total(runningSessions: sessions.count, notificationsEnabled: enabled,
+        // Same total upstream computed, but written through `BackportBadge`:
+        // `UNUserNotificationCenter.setBadgeCount` is iOS 16+, and the app
+        // floors at iOS 15.
+        let total = AppBadge.total(runningSessions: sessions.count,
+                                   notificationsEnabled: enabled,
                                    unseenNotifications: unseenBadgeCount)
-        UNUserNotificationCenter.current().setBadgeCount(total) { err in
-            if let err {
-                logger.error("[Badge] setBadgeCount failed: \(err.localizedDescription)")
-            }
-        }
+        BackportBadge.set(total)
     }
 
     // [T-mac-dock-badge] The badge used to be written two ways: this refresh
@@ -2254,7 +2254,7 @@ struct BackgroundInterruptionBanner: View {
         .padding(.top, 4)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color.orange.gradient)
+                .fill(LinearGradient(colors: [.orange, .orange.opacity(0.75)], startPoint: .top, endPoint: .bottom))
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
         )
         .padding(.horizontal, 12)

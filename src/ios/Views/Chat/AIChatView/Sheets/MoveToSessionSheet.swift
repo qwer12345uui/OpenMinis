@@ -182,7 +182,7 @@ struct MoveToSessionSheet: View {
                     .font(font).foregroundColor(color)
             }
             result = result + Text(text[range])
-                .font(font).foregroundColor(.accentColor).bold()
+                .font(font.bold()).foregroundColor(.accentColor)
             current = range.upperBound
         }
         if current < text.endIndex {

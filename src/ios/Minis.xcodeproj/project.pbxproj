@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+	E5B100000000000000000001 /* BackportNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000001; };
+	E5B100000000000000000002 /* BackportSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000002; };
+	E5B100000000000000000003 /* BackportMisc.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000003; };
+	E5B100000000000000000099 /* BackportPlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000099; };
+	E5B100000000000000000098 /* IOS15Stubs.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000098; };
+	E5B100000000000000000004 /* BackportHosting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000004; };
+	E5B100000000000000000005 /* BackportPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000005; };
+	E5B100000000000000000006 /* BackportDragDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B000000000000000000006; };
 		21FED4B7BB6F6D9476C9992E /* VoiceProvider+System.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88993FC8E3F0199C6638F664 /* VoiceProvider+System.swift */; };
 		241D530017827D7F0EB604DE /* VoiceProviderFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2941B643B8A2F048A2B154E /* VoiceProviderFactory.swift */; };
 		2A4FD49F872431D703328384 /* VoiceOutputPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424510790AF3FB2452D3CCE3 /* VoiceOutputPlayer.swift */; };
@@ -722,6 +730,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+	E5B000000000000000000001 /* BackportNavigation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportNavigation.swift; sourceTree = "<group>"; };
+	E5B000000000000000000002 /* BackportSheets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportSheets.swift; sourceTree = "<group>"; };
+	E5B000000000000000000003 /* BackportMisc.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportMisc.swift; sourceTree = "<group>"; };
+	E5B000000000000000000099 /* BackportPlatform.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportPlatform.swift; sourceTree = "<group>"; };
+	E5B000000000000000000098 /* IOS15Stubs.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IOS15Stubs.swift; sourceTree = "<group>"; };
+	E5B000000000000000000004 /* BackportHosting.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportHosting.swift; sourceTree = "<group>"; };
+	E5B000000000000000000005 /* BackportPhotos.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportPhotos.swift; sourceTree = "<group>"; };
+	E5B000000000000000000006 /* BackportDragDrop.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackportDragDrop.swift; sourceTree = "<group>"; };
 		0ED149397BEA7E0408C92688 /* GroupVoiceModelsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroupVoiceModelsView.swift; sourceTree = "<group>"; };
 		0F5379380323FA8C6477708C /* GroupSlotPicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroupSlotPicker.swift; sourceTree = "<group>"; };
 		16FF3462D09402F14B610CD6 /* VoiceWaveformView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceWaveformView.swift; sourceTree = "<group>"; };
@@ -1676,6 +1692,7 @@
 		E51000030 = {
 			isa = PBXGroup;
 			children = (
+			E5B20000000000000000000001 /* Backports */,
 				E51000031 /* Minis */,
 				E5E000031 /* Shared */,
 				E5E000030 /* ShareExtension */,
@@ -2708,6 +2725,21 @@
 			path = MCP;
 			sourceTree = "<group>";
 		};
+	E5B20000000000000000000001 /* Backports */ = {
+		isa = PBXGroup;
+		children = (
+			E5B000000000000000000001 /* BackportNavigation.swift */,
+			E5B000000000000000000002 /* BackportSheets.swift */,
+			E5B000000000000000000003 /* BackportMisc.swift */,
+			E5B000000000000000000099 /* BackportPlatform.swift */,
+			E5B000000000000000000098 /* IOS15Stubs.swift */,
+			E5B000000000000000000004 /* BackportHosting.swift */,
+			E5B000000000000000000005 /* BackportPhotos.swift */,
+			E5B000000000000000000006 /* BackportDragDrop.swift */,
+		);
+		path = Backports;
+		sourceTree = "<group>";
+	};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -3087,6 +3119,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			E5B100000000000000000001 /* BackportNavigation.swift in Sources */,
+			E5B100000000000000000002 /* BackportSheets.swift in Sources */,
+			E5B100000000000000000003 /* BackportMisc.swift in Sources */,
+			E5B100000000000000000099 /* BackportPlatform.swift in Sources */,
+			E5B100000000000000000098 /* IOS15Stubs.swift in Sources */,
+			E5B100000000000000000004 /* BackportHosting.swift in Sources */,
+			E5B100000000000000000005 /* BackportPhotos.swift in Sources */,
+			E5B100000000000000000006 /* BackportDragDrop.swift in Sources */,
 				AC0000202 /* ProviderCustomizationGenerated.swift in Sources */,
 				E54000AC1 /* DebugSkillGenerated.swift in Sources */,
 				E5FP00100 /* AppGroupChangeWatcher.swift in Sources */,
@@ -3925,7 +3965,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -3988,7 +4028,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -4015,6 +4055,10 @@
 					"$(SRCROOT)/../../build/frameworks",
 					"$(SRCROOT)/../../deps/frameworks",
 				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"MINIS_IOS15=1",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../../deps/include",
@@ -4030,7 +4074,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4046,10 +4090,25 @@
 					"-lfakefs",
 					"-force_load",
 					"$(ISH_LIBS_DIR)/libish_aot.a",
+					"-weak_framework",
+					ActivityKit,
+					"-weak_framework",
+					AlarmKit,
+					"-weak_framework",
+					AppIntents,
+					"-weak_framework",
+					WeatherKit,
+					"-weak_framework",
+					CoreTransferable,
+					"-weak_framework",
+					"_QuickLook_SwiftUI",
+					"-weak_framework",
+					Symbols,
 				);
 				OTHER_SWIFT_FLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.openminis.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MINIS_IOS15";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/MinisApp-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -4074,6 +4133,10 @@
 					"$(SRCROOT)/../../build/frameworks",
 					"$(SRCROOT)/../../deps/frameworks",
 				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"MINIS_IOS15=1",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/../../deps/include",
@@ -4089,7 +4152,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4105,10 +4168,25 @@
 					"-lfakefs",
 					"-force_load",
 					"$(ISH_LIBS_DIR)/libish_aot.a",
+					"-weak_framework",
+					ActivityKit,
+					"-weak_framework",
+					AlarmKit,
+					"-weak_framework",
+					AppIntents,
+					"-weak_framework",
+					WeatherKit,
+					"-weak_framework",
+					CoreTransferable,
+					"-weak_framework",
+					"_QuickLook_SwiftUI",
+					"-weak_framework",
+					Symbols,
 				);
 				OTHER_SWIFT_FLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.openminis.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MINIS_IOS15";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/MinisApp-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -4127,7 +4205,7 @@
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Share to Minis";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4154,7 +4232,7 @@
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Share to Minis";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

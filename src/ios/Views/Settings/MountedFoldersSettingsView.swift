@@ -283,7 +283,7 @@ private struct MountedFolderRow: View {
                 Spacer()
             }
             Text("/var/minis/mounts/\(entry.name)")
-                .font(.caption.monospaced())
+                .font(.system(.caption, design: .monospaced))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
@@ -342,7 +342,7 @@ private struct AddMountSheet: View {
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             Text(url.path)
-                                .font(.caption2.monospaced())
+                                .font(.system(.caption2, design: .monospaced))
                                 .foregroundStyle(.primary)
                                 .textSelection(.enabled)
                                 .fixedSize(horizontal: false, vertical: true)

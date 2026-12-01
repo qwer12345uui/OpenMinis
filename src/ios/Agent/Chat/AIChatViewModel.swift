@@ -1185,9 +1185,9 @@ final class AIChatViewModel: ObservableObject, SpeechControlling {
     /// NOT change auto-scroll mode (jumping to the top is always a browse action).
     let forceScrollToTop = PassthroughSubject<Void, Never>()
     /// Signal sent when a text block transitions from empty to non-empty content.
-    /// The coordinator reconfigures the affected cell so UIHostingConfiguration
+    /// The coordinator reconfigures the affected cell so BackportHostingConfiguration
     /// re-measures its height (UIKit doesn't always trigger preferredLayoutAttributesFitting
-    /// reliably when the SwiftUI body changes inside a UIHostingConfiguration).
+    /// reliably when the SwiftUI body changes inside a BackportHostingConfiguration).
     let blockContentFilledSignal = PassthroughSubject<(messageId: UUID, blockId: UUID), Never>()
     /// [T-fold-at-request-end] The assistant message the running agent loop
     /// is writing into; nil between loops. The message list folds only this

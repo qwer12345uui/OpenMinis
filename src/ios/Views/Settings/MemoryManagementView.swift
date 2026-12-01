@@ -60,12 +60,13 @@ struct MemoryManagementView: View {
         .navigationTitle("Memory")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            // The iOS 17 check lives in `showsForceSync`, not here: an
-            // `if #available` inside a ToolbarContentBuilder needs
-            // buildLimitedAvailability, which the Xcode 27.1 SDK marks iOS
-            // 17.5+, so it no longer compiles for the 16.0 target.
-            if showsForceSync {
-                ToolbarItem(placement: .topBarTrailing) {
+            // The iOS 17 check lives in `showsForceSync`, and the conditional
+            // sits INSIDE the ToolbarItem's ViewBuilder rather than around the
+            // ToolbarItem itself: an `if` in a ToolbarContentBuilder needs
+            // `buildIf`, which is iOS 16+, and an `if #available` there needs
+            // buildLimitedAvailability (iOS 17.5+ in the current SDK).
+            ToolbarItem(placement: .topBarTrailing) {
+                if showsForceSync {
                     Menu {
                         Button {
                             if #available(iOS 17.0, *) {

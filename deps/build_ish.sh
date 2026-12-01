@@ -42,6 +42,38 @@ OUTPUT_LIBS="$SCRIPT_DIR/libs"
 OUTPUT_INCLUDE="$SCRIPT_DIR/include"
 OUTPUT_RESOURCES="$SCRIPT_DIR/resources"
 
+# Prefer Homebrew LLVM (clang with bundled ld.lld) over Apple's toolchain.
+# The VDSO is linked with -fuse-ld=lld; Apple clang does not ship an ELF
+# ld.lld, so without this the link fails with "invalid linker name".
+for _LLVM_PREFIX in /opt/homebrew/opt/llvm /usr/local/opt/llvm; do
+    if [ -x "$_LLVM_PREFIX/bin/clang" ]; then
+        export PATH="$_LLVM_PREFIX/bin:$PATH"
+        break
+    fi
+done
+# Homebrew now ships the ELF linker as a separate `lld` formula.
+for _LLD_PREFIX in /opt/homebrew/opt/lld /usr/local/opt/lld; do
+    if [ -d "$_LLD_PREFIX/bin" ]; then
+        export PATH="$_LLD_PREFIX/bin:$PATH"
+        break
+    fi
+done
+# Homebrew's libarchive is keg-only; make it visible to pkg-config.
+for _LA_PREFIX in /opt/homebrew/opt/libarchive /usr/local/opt/libarchive; do
+    if [ -d "$_LA_PREFIX/lib/pkgconfig" ]; then
+        export PKG_CONFIG_PATH="$_LA_PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+        break
+    fi
+done
+
+# Ensure the ELF linker `ld.lld` resolves for -fuse-ld=lld. Some LLVM
+# distributions ship the multiplexing `lld` binary without the `ld.lld`
+# symlink, which makes clang fail with "invalid linker name".
+if ! command -v ld.lld >/dev/null 2>&1 && command -v lld >/dev/null 2>&1; then
+    _LLBIN="$(dirname "$(command -v clang)")"
+    ln -sf "$(command -v lld)" "$_LLBIN/ld.lld" 2>/dev/null || true
+fi
+
 # Build configuration
 BUILD_TYPE="release"
 # Platforms to build, in order: iphoneos (device) and/or iphonesimulator.

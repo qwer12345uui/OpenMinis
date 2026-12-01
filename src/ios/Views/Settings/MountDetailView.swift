@@ -187,7 +187,7 @@ struct MountDetailView: View {
                     Text(context.initialName)
                         .font(.headline)
                     Text(context.linuxPath)
-                        .font(.caption.monospaced())
+                        .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)

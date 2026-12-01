@@ -544,12 +544,16 @@ struct SelectableMarkdownView: UIViewRepresentable {
         // becomes a measurable chunk of every updateUIView pass (and
         // updateUIView runs on each SwiftUI body re-evaluation, so it
         // multiplies during streaming and self-sizing measurement loops).
-        let imageMatches = markdown.ranges(of: /!\[([^\]]*)\]\(([^)]+)\)/)
-        if !imageMatches.isEmpty {
-            for match in imageMatches {
-                let matchStr = String(markdown[match])
-                imgLogger.info("[MinisImage][StreamParse] image markdown found: \(matchStr)")
-            }
+        // Regex literals are iOS 16 (they need the Swift 5.7 regex runtime), so
+        // this diagnostic scan uses NSRegularExpression instead — same pattern,
+        // works on the iOS 15 floor.
+        let imagePattern = "!\\[([^\\]]*)\\]\\(([^)]+)\\)"
+        let imageRegex = try? NSRegularExpression(pattern: imagePattern)
+        let imageMatchCount = imageRegex?.numberOfMatches(
+            in: markdown,
+            range: NSRange(markdown.startIndex..<markdown.endIndex, in: markdown)) ?? 0
+        if imageMatchCount > 0 {
+            imgLogger.info("[MinisImage][StreamParse] \(imageMatchCount) image markdown match(es) found")
             let imageBlockCount = content.blocks.flatMap { Self.collectImageNodes(from: $0) }.count
             if imageBlockCount > 0 {
                 imgLogger.info("[MinisImage][StreamParse] parsed \(imageBlockCount) image node(s) from \(content.blocks.count) block(s), markdownLen=\(markdown.count)")

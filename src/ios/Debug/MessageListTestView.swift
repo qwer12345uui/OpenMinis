@@ -633,14 +633,14 @@ struct MessageListTestView: View {
                     .fill(statusColor)
                     .frame(width: 8, height: 8)
                 Text(simulator.progress)
-                    .font(.caption.monospaced())
+                    .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 Spacer()
                 Text(simulator.state == .playing ? "PLAYING" :
                      simulator.state == .paused ? "PAUSED" :
                      simulator.state == .finished ? "DONE" : "IDLE")
-                    .font(.caption2.weight(.bold).monospaced())
+                    .font(.system(.caption2, design: .monospaced).weight(.bold))
                     .foregroundStyle(statusColor)
                     .accessibilityIdentifier("simulatorState")
             }

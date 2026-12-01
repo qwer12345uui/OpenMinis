@@ -1,3 +1,4 @@
+#if !MINIS_IOS15
 import AppIntents
 import Foundation
 import UIKit
@@ -6,6 +7,7 @@ import UserNotifications
 
 /// Sends a prompt to the Minis AI agent and returns immediately with structured session info.
 /// The agent continues running in the background — use Get Session Status to poll for completion.
+@available(iOS 16.0, *)
 struct SendPromptIntent: AppIntent {
     static var title: LocalizedStringResource = "Send Prompt"
     static var description = IntentDescription("Sends a prompt to the Minis AI agent. Returns session info immediately while the task runs in the background.")
@@ -357,22 +359,13 @@ struct SendPromptIntent: AppIntent {
     /// Extracts the full response text from the last assistant message in the VM.
     @MainActor
     static func extractResponseText(from vm: AIChatViewModel) -> String {
-        // [T-bgnotif-internal-text-leak] Skip internal bridge turns — they are
-        // instructions addressed to the model, not a response, and returning one
-        // to a Shortcut (or any intent caller) leaks prompt text verbatim.
-        guard let lastAssistant = vm.messages.last(where: { $0.role == .assistant && !$0.isInternalBridge }) else {
-            return "No response."
-        }
-        let textBlocks = lastAssistant.blocks
-            .filter { $0.kind == .text }
-            .map { $0.content }
-        let text = textBlocks.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
-        return text.isEmpty ? "Task completed." : text
+        SendPromptResponseParsing.extractResponseText(from: vm)
     }
 }
 
 /// Helper for posting local notifications from Shortcuts intents.
 /// Tapping the notification opens the associated session.
+@available(iOS 16.0, *)
 enum ShortcutNotification {
     /// Category ID for shortcut task notifications — enables tap-to-open-session.
     static let categoryId = "SHORTCUT_TASK"
@@ -440,6 +433,7 @@ enum ShortcutNotification {
 /// path (`.onReceive` did navigate) marks it handled so the launch-screen
 /// logic yields either way.
 @MainActor
+@available(iOS 16.0, *)
 final class NotificationNavigationStore {
     static let shared = NotificationNavigationStore()
 
@@ -482,6 +476,7 @@ final class NotificationNavigationStore {
 }
 
 /// Handles notification tap → navigates to the session.
+@available(iOS 16.0, *)
 final class ShortcutNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     static let shared = ShortcutNotificationDelegate()
 
@@ -569,3 +564,26 @@ final class ShortcutNotificationDelegate: NSObject, UNUserNotificationCenterDele
         completionHandler([.banner, .sound])
     }
 }
+
+
+/// Response-text extraction shared by the (iOS 16-gated) Shortcuts intents and
+/// unguarded app code such as HelperRunner. Kept outside the AppIntents-gated
+/// types so it is available on iOS 15.
+enum SendPromptResponseParsing {
+    /// Extracts the full response text from the last assistant message in the VM.
+    @MainActor
+    static func extractResponseText(from vm: AIChatViewModel) -> String {
+        // [T-bgnotif-internal-text-leak] Skip internal bridge turns — they are
+        // instructions addressed to the model, not a response, and returning one
+        // to a Shortcut (or any intent caller) leaks prompt text verbatim.
+        guard let lastAssistant = vm.messages.last(where: { $0.role == .assistant && !$0.isInternalBridge }) else {
+            return "No response."
+        }
+        let textBlocks = lastAssistant.blocks
+            .filter { $0.kind == .text }
+            .map { $0.content }
+        let text = textBlocks.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.isEmpty ? "Task completed." : text
+    }
+}
+#endif // !MINIS_IOS15

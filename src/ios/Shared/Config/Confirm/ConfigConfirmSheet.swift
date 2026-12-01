@@ -89,7 +89,7 @@ struct ConfigConfirmSheet: View {
                         confirmSheetLogger.info("tap primary pending=\(change.id) items=\(workingItems.count) approved=\(approvedCount)")
                         gate.userApprove(items: workingItems)
                     }
-                    .bold()
+                    .font(.body.weight(.bold))
                     .disabled(workingItems.isEmpty)
                 }
             }
@@ -165,12 +165,12 @@ private struct ConfigConfirmRow: View {
                 }
                 if !item.newDisplay.isEmpty {
                     Text(item.newDisplay)
+                        .fontWeight(.medium)
                         .lineLimit(2)
                         .truncationMode(.middle)
                         .foregroundStyle(item.risk == .destructive ? .red
                                          : item.risk == .sensitive ? .orange
                                          : .primary)
-                        .fontWeight(.medium)
                 }
             }
             .font(.system(.footnote, design: .monospaced))

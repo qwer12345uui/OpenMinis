@@ -273,7 +273,7 @@ struct SyncMigrationDetailView: View {
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(.red)
                             Text(err)
-                                .font(.caption.monospaced())
+                                .font(.system(.caption, design: .monospaced))
                                 .foregroundStyle(.secondary)
                         }
                     } else if vm.isCanceledByUser {
@@ -412,7 +412,7 @@ struct SyncMigrationDetailView: View {
 
                 if let err = m.lastError {
                     Section("Last error") {
-                        Text(err).font(.caption.monospaced()).foregroundStyle(.red)
+                        Text(err).font(.system(.caption, design: .monospaced)).foregroundStyle(.red)
                     }
                 }
             }

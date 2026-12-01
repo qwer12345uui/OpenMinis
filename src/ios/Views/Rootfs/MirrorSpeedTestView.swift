@@ -511,7 +511,7 @@ struct MirrorsSectionView: View {
         Group {
             if let ms {
                 Text("\(ms)ms")
-                    .font(.caption.monospaced())
+                    .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(ms < 200 ? .green : ms < 500 ? .orange : .red)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
@@ -669,7 +669,7 @@ struct MirrorCategoryDetailView: View {
 
             if let ms = result.latencyMs {
                 Text("\(ms)ms")
-                    .font(.caption.monospaced())
+                    .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(ms < 200 ? .green : ms < 500 ? .orange : .red)
             } else {
                 Text(AppLocalized("Timeout"))

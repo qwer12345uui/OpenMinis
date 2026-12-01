@@ -99,7 +99,7 @@ private struct SharedFolderRow: View {
                     }
                 }
                 Text(entry.linuxPath)
-                    .font(.caption.monospaced())
+                    .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)

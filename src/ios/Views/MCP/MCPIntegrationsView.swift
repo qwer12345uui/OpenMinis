@@ -200,7 +200,7 @@ struct MCPToolsSheet: View {
                         ForEach(tools) { tool in
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(tool.name)
-                                    .font(.body.monospaced())
+                                    .font(.system(.body, design: .monospaced))
                                 if !tool.description.isEmpty {
                                     Text(tool.description)
                                         .font(.caption)

@@ -1,3 +1,4 @@
+#if !MINIS_IOS15
 import AppIntents
 
 /// Registers app shortcuts so they appear in Shortcuts with zero user setup.
@@ -41,6 +42,7 @@ import AppIntents
 /// call) and `systemImageName` is `_const`. Branching with `if #available`
 /// inside the builder is not an option either: that needs AppShortcutsBuilder
 /// methods that are themselves iOS 17.4+.
+@available(iOS 16.0, *)
 struct MinisShortcutsProvider: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         // Siri-facing "ask Minis" entry — opens the app and lands in the
@@ -122,3 +124,4 @@ struct MinisShortcutsProvider: AppShortcutsProvider {
         // so the Shortcuts/AppIntents action is no longer registered.
     }
 }
+#endif // !MINIS_IOS15
